@@ -1,0 +1,14 @@
+OnlyNote Demo 第三方组件与许可
+
+Node.js 26.13.1（Windows x64）
+随附 runtime/node/LICENSE。
+官方发布和对应源码：https://nodejs.org/dist/v26.13.1/
+
+PPTX 本地渲染使用 pptx-glimpse（MIT）和 resvg WebAssembly。
+项目主页：https://github.com/hirokisakabe/pptx-glimpse
+PDF 导入使用 Mozilla PDF.js。OCR 使用 PaddleOCR PP-OCRv5 Mobile、ONNX Runtime、OnnxOcrJS 和 OpenCV.js。透视矫正使用 OpenCV.js，图像读写使用 Sharp。
+模型来源和许可见 runtime/ocr 中的 NOTICE.txt 和 LICENSE。ONNX Runtime 的许可和第三方声明在 licenses 文件夹。
+
+应用使用的 npm 组件
+版本记录见 package-lock.json。服务端依赖的许可证、作者署名和随附声明位于 node_modules 的相应包目录中。前端构建使用的组件许可也收在 licenses 中。
+浏览器样式工具 Tailwind CSS 的许可文件位于 licenses/tailwindcss-LICENSE。

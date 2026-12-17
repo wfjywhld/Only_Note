@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OnlyNote Demo 激活使用指南</title>
+  <style>
+    :root { color-scheme: light; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #24362c; background: #edf3ec; }
+    body { margin: 0; }
+    main { max-width: 51rem; margin: 1.5rem auto; padding: 1.75rem clamp(1rem, 5vw, 3rem) 2rem; background: #fffdf6; border: 1px solid #b6c7b7; border-radius: 12px; line-height: 1.7; }
+    h1 { font-size: 1.9rem; margin: 0 0 .35rem; }
+    h2 { font-size: 1.2rem; margin: 1.55rem 0 .3rem; }
+    p, ol, ul { margin: .35rem 0; }
+    li + li { margin-top: .35rem; }
+    code, kbd { background: #e9f0e8; padding: .12rem .3rem; border-radius: 3px; overflow-wrap: anywhere; }
+    a { color: #305940; }
+    @media print { :root { background: white; } main { border: 0; margin: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>OnlyNote Demo 激活使用指南</h1>
+  <p>适用 Windows 10/11 64 位（x64）。解压即可使用，首次启动无需账号或激活码。</p>
+
+  <h2>首次启动</h2>
+  <ol>
+    <li>在资源管理器中右键 ZIP，选「全部解压缩」。建议解压到你有写权限的位置，例如「文档」。</li>
+    <li>打开解压后的 <code>OnlyNote-Demo-Windows-x64</code> 文件夹，双击 <code>Start-OnlyNote.cmd</code>。</li>
+    <li>Microsoft Edge 会以新窗口全屏打开笔记。如果没有自动打开，请手动访问启动窗口显示的桌面地址。使用期间保持启动窗口打开。</li>
+    <li>点击左侧菜单管理笔记。按 <kbd>F11</kbd> 可切换全屏，部分键盘要按 <kbd>Fn</kbd> + <kbd>F11</kbd>。关闭服务前先按 <kbd>Ctrl</kbd> + <kbd>S</kbd>，再回到启动窗口按 <kbd>Ctrl</kbd> + <kbd>C</kbd>。</li>
+  </ol>
+
+  <h2>用 vivo 拍照插图</h2>
+  <ol>
+    <li>电脑和手机连同一个可信且可互通的 Wi-Fi。把电脑笔记光标放到要插图的位置。</li>
+    <li>点击电脑工具栏「插入图片」→「手机扫码连接」，选择与手机同网段的网卡。扫码后在 vivo 浏览器或 Chrome 打开采集页。</li>
+    <li>在手机点「拍摄」，拍完轻触系统确认键。回到采集页后照片会自动上传。若扫码后打不开页面，先核对 Wi-Fi 和二维码 IP，校园网隔离时可用手机热点。</li>
+  </ol>
+  <p>网络有变化时，在配对窗口重新选择电脑的网络地址，再生成二维码。扫码显示地址不可达时，可以切换到 USB 直连。</p>
+  <h2>USB 直连传图</h2>
+  <ol>
+    <li>在同一配对窗口选「USB 直连」。用支持数据传输的线缆连接 vivo，在手机开启 USB 调试并授权这台电脑。</li>
+    <li>在电脑安装 <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>，打开其目录的终端，执行窗口显示的 <code>adb reverse</code> 命令。在 PowerShell 直接运行目录里的工具时，以 <code>.\adb.exe</code> 开头。</li>
+    <li>在手机 Chrome 打开电脑窗口显示的 <code>http://127.0.0.1:端口/capture</code>，输入一次性配对码。随后用系统相机拍摄并上传。配对码生成后五分钟内有效。</li>
+  </ol>
+  <p>也可以用电脑 Chrome 的 USB 端口转发代替命令行。设备端口和电脑地址以配对窗口显示的值为准。<a href="https://developer.chrome.com/docs/devtools/remote-debugging/local-server">Chrome USB 转发说明</a></p>
+  <p>拍摄倍率由手机的系统相机管理。可在 vivo 相机「设置 → 保留设置」检查该机型是否有相应选项，再从扫码页连续拍摄两次确认。</p>
+  <p>从电脑添加图片可直接按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd>。HTTP 传输用于可信私有网络。如果 Windows 防火墙询问，只允许你信任的专用网络。</p>
+
+  <h2>试用 Word、PPT、PDF 和注释</h2>
+  <ul>
+    <li>点击左侧笔记本的「⋯」→「导入文件」，可使用 <code>samples</code> 中的 DOCX、PPTX 样件。Word 转为可编辑笔记。PPTX 在本机渲染，缩略图会出现在笔记底部。将光标放到正文位置，点击页图即可插入。动画、视频和复杂版式可能与原稿不同。</li>
+    <li>点击缩略图看原图，拖动图片可排序或移至正文。点击图片间的浅虚线可插入正文。</li>
+    <li>PDF 有文字层时可编辑，扫描页保留为整页图。图片放大后可裁剪、标注、旋转或手动调整四角。多张图片可排队识别，关闭原图后继续处理。</li>
+    <li>选中文本后点「注释」或按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>。注释写好后点击右上角关闭，之后可通过正文角标重新打开。</li>
+    <li>纸面末尾预留二十个可点击的空白行。在正文编辑器里按 <kbd>Tab</kbd> 增加缩进，按 <kbd>Shift</kbd> + <kbd>Tab</kbd> 减少缩进。</li>
+    <li>按 Tab 后立即按 <kbd>Backspace</kbd> 可撤回手动缩进，行首也可用。标题快捷键仅作用于选中文字或接下来输入的文字，回车后回到正文格式。</li>
+    <li>正文使用第五级标题的字号，默认 25 px，普通正文不加粗。「定制」可修改标题字号和有字行的额外行高，额外行高默认 5 px。</li>
+  </ul>
+
+  <h2>笔记保存在电脑上</h2>
+  <p>默认保存在解压目录的 <code>data</code> 文件夹。「定制」显示实际路径。修改路径后重启服务即可迁移。</p>
+  <p>备份时先停止服务，再复制实际数据目录。如果你修改过保存位置，也保留初始 <code>data</code> 目录里的 <code>location.json</code>。</p>
+</main>
+</body>
+</html>
